@@ -1,0 +1,14 @@
+<launch>
+  <arg name="input_topic" default="/lidar/sweep_unaltered" />
+  <arg name="icp_max_iterations" default="30" />
+  <arg name="motor_speed" default="1.0" />
+
+  <node pkg="laser_motor_calibration"
+    exec="laser_motor_calibration"
+    name="laser_motor_calibration"
+    output="screen">
+    <param name="input_topic" value="$(var input_topic)" />
+    <param name="icp_max_iterations" value="$(var icp_max_iterations)" />
+    <param name="motor_speed" value="$(var motor_speed)" />
+  </node>
+</launch>
